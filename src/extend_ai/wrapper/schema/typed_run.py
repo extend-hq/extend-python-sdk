@@ -20,6 +20,7 @@ from ...types.extract_run import ExtractRun
 from ...types.extractor_summary import ExtractorSummary
 from ...types.extractor_version_summary import ExtractorVersionSummary
 from ...types.file_summary import FileSummary
+from ...types.multifile_run_file_summary import MultifileRunFileSummary
 from ...types.processor_run_status import ProcessorRunStatus
 from ...types.run_metadata import RunMetadata
 from ...types.run_usage import RunUsage
@@ -96,7 +97,7 @@ class TypedExtractRun(typing.Generic[ModelT]):
     extractor: typing.Optional[ExtractorSummary]
     extractor_version: typing.Optional[ExtractorVersionSummary]
     file: typing.Optional[FileSummary]
-    files: typing.Optional[typing.List[FileSummary]]
+    files: typing.Optional[typing.List[MultifileRunFileSummary]]
     parse_run_id: typing.Optional[str]
     dashboard_url: str
     usage: typing.Optional[RunUsage]
