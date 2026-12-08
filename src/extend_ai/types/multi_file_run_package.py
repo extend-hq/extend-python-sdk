@@ -17,7 +17,7 @@ class MultiFileRunPackage(UncheckedBaseModel):
 
     files: typing.List[MultiFileRunPackageFilesItem] = pydantic.Field()
     """
-    The files to extract from. Each entry can be a URL or an existing Extend file ID.
+    The files to extract from. Each entry can be a URL or an existing Extend file ID, and may carry its own `pageRanges`.
     """
 
     if IS_PYDANTIC_V2:

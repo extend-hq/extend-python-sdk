@@ -42,6 +42,17 @@ class EditSchemaGenerationConfigAdvancedOptions(UncheckedBaseModel):
     When enabled, reads requirements explicitly stated in the form and adds supported root-level JSON Schema conditional validation rules to the generated schema. These rules validate form data when the schema is used for an edit; they do not add interactive UI behavior. If generated edit values do not satisfy the rules, the Edit run fails with `SCHEMA_VALIDATION_ERROR`. Defaults to `false`.
     """
 
+    advanced_schema_refinement_enabled: typing_extensions.Annotated[
+        typing.Optional[bool], FieldMetadata(alias="advancedSchemaRefinementEnabled")
+    ] = pydantic.Field(alias="advancedSchemaRefinementEnabled", default=None)
+    """
+    Refine generated field names and descriptions for consistency across the document. Custom instructions can nest related fields into objects and combine eligible checkbox or radio options into a single-choice enum. Adds processing latency.
+    
+    Requires Edit engine `1.0.0` or later; disabled on earlier engines, including `1.0.0-beta`. If omitted, uses the organization default (off unless enabled for the organization). Explicit `true` or `false` overrides that default on supported engines.
+    
+    Use `config.instructions` to guide refinement. When `config.inputSchema` is supplied, refinement applies to the detected fields before mapping them to the input schema.
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
     else:

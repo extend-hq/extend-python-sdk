@@ -7,6 +7,7 @@ import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.serialization import FieldMetadata
 from ..core.unchecked_base_model import UncheckedBaseModel
+from .split_confidence import SplitConfidence
 
 
 class SplitOutputSplitsItem(UncheckedBaseModel):
@@ -56,6 +57,8 @@ class SplitOutputSplitsItem(UncheckedBaseModel):
     """
     File ID associated with this split
     """
+
+    confidence: typing.Optional[SplitConfidence] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

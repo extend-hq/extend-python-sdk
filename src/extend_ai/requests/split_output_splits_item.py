@@ -2,6 +2,7 @@
 
 import typing_extensions
 from ..core.serialization import FieldMetadata
+from ..types.split_confidence import SplitConfidence
 
 
 class SplitOutputSplitsItemParams(typing_extensions.TypedDict):
@@ -49,3 +50,5 @@ class SplitOutputSplitsItemParams(typing_extensions.TypedDict):
     """
     File ID associated with this split
     """
+
+    confidence: typing_extensions.NotRequired[SplitConfidence]

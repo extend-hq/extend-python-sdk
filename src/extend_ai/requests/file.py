@@ -7,6 +7,7 @@ from ..core.serialization import FieldMetadata
 from ..types.created_at import CreatedAt
 from ..types.file_type import FileType
 from ..types.updated_at import UpdatedAt
+from .data_retention_state import DataRetentionStateParams
 from .file_contents import FileContentsParams
 from .file_metadata import FileMetadataParams
 
@@ -62,5 +63,8 @@ class FileParams(typing_extensions.TypedDict):
     """
 
     metadata: FileMetadataParams
+    data_retention: typing_extensions.NotRequired[
+        typing_extensions.Annotated[DataRetentionStateParams, FieldMetadata(alias="dataRetention")]
+    ]
     created_at: typing_extensions.Annotated[CreatedAt, FieldMetadata(alias="createdAt")]
     updated_at: typing_extensions.Annotated[UpdatedAt, FieldMetadata(alias="updatedAt")]

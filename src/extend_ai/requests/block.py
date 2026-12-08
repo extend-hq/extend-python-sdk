@@ -12,6 +12,8 @@ from .block_metadata import BlockMetadataParams
 from .block_polygon_item import BlockPolygonItemParams
 from .block_source import BlockSourceParams
 from .bounding_box import BoundingBoxParams
+from .presentation_block_source import PresentationBlockSourceParams
+from .word_block_source import WordBlockSourceParams
 
 
 class BlockParams(typing_extensions.TypedDict):
@@ -36,7 +38,7 @@ class BlockParams(typing_extensions.TypedDict):
     """
     The type of block:
     * `"text"` - Regular text content
-    * `"heading"` - Section or document headings 
+    * `"heading"` - Section or document headings
     * `"section_heading"` - Subsection headings
     * `"table"` - Tabular data with rows and columns
     * `"figure"` - Images, charts, diagrams, or logos
@@ -48,6 +50,8 @@ class BlockParams(typing_extensions.TypedDict):
     * `"formula"` - Mathematical formulas and equations
     * `"header"` - Page headers
     * `"footer"` - Page footers
+    * `"watermark"` - Watermarks. Native Word parsing only.
+    * `"legend"` - Figure and table captions. Native Word parsing only.
     """
 
     content: str
@@ -67,19 +71,33 @@ class BlockParams(typing_extensions.TypedDict):
 
     polygon: typing_extensions.NotRequired[typing.Sequence[BlockPolygonItemParams]]
     """
-    An array of points defining the polygon that bounds the block. Omitted on blocks that carry a `source` anchor.
+    An array of points defining the polygon that bounds the block. Omitted on blocks that carry a `source`, `wordSource`, or `presentationSource` anchor.
     """
 
     bounding_box: typing_extensions.NotRequired[
         typing_extensions.Annotated[BoundingBoxParams, FieldMetadata(alias="boundingBox")]
     ]
     """
-    A simplified bounding box for the block. Omitted on blocks that carry a `source` anchor.
+    A simplified bounding box for the block. Omitted on blocks that carry a `source`, `wordSource`, or `presentationSource` anchor.
     """
 
     source: typing_extensions.NotRequired[BlockSourceParams]
     """
     The byte range this block came from in the uploaded file, measured in the encoding reported by `output.metadata.sourceEncoding`. Replaces `polygon`/`boundingBox`. Only set for HTML input when `advancedOptions.htmlSourceAnchors` is enabled.
+    """
+
+    word_source: typing_extensions.NotRequired[
+        typing_extensions.Annotated[WordBlockSourceParams, FieldMetadata(alias="wordSource")]
+    ]
+    """
+    Where this block came from in the uploaded Word file. Replaces `polygon`/`boundingBox`. Only set when the file is parsed natively with `advancedOptions.requireOnlyNative` including `word`.
+    """
+
+    presentation_source: typing_extensions.NotRequired[
+        typing_extensions.Annotated[PresentationBlockSourceParams, FieldMetadata(alias="presentationSource")]
+    ]
+    """
+    Where this block came from in the uploaded PowerPoint file. Replaces `polygon`/`boundingBox`. Only set when the file is parsed natively with `advancedOptions.requireOnlyNative` including `powerpoint`.
     """
 
     children: typing_extensions.NotRequired[typing.Sequence["BlockParams"]]

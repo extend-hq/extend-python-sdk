@@ -9,9 +9,12 @@ T_Result = typing.TypeVar("T_Result")
 
 class ClassifyBaseProcessor(enum.StrEnum):
     """
-    The base processor to use. Default is classification_standard, which skips parsing when possible.
+    The base processor to use. For classifiers, the recommended options are `"classification_standard"` (default) and `"classification_instant"`, both of which include numerical confidence scores by default and skip parsing when possible. See [Classification Changelog](https://docs.extend.ai/2026-02-09/model-versioning/classification/classification-standard) for more details.
+
+    `"classification_performance"` and `"classification_light"` are deprecated legacy processors retained for backward compatibility; use `"classification_standard"` or `"classification_instant"` for new classifiers.
     """
 
+    CLASSIFICATION_INSTANT = "classification_instant"
     CLASSIFICATION_STANDARD = "classification_standard"
     CLASSIFICATION_PERFORMANCE = "classification_performance"
     CLASSIFICATION_LIGHT = "classification_light"
@@ -28,11 +31,14 @@ class ClassifyBaseProcessor(enum.StrEnum):
 
     def visit(
         self,
+        classification_instant: typing.Callable[[], T_Result],
         classification_standard: typing.Callable[[], T_Result],
         classification_performance: typing.Callable[[], T_Result],
         classification_light: typing.Callable[[], T_Result],
         _unknown_member: typing.Callable[[str], T_Result],
     ) -> T_Result:
+        if self is ClassifyBaseProcessor.CLASSIFICATION_INSTANT:
+            return classification_instant()
         if self is ClassifyBaseProcessor.CLASSIFICATION_STANDARD:
             return classification_standard()
         if self is ClassifyBaseProcessor.CLASSIFICATION_PERFORMANCE:

@@ -8,6 +8,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.serialization import FieldMetadata
 from ..core.unchecked_base_model import UncheckedBaseModel
 from .created_at import CreatedAt
+from .data_retention_state import DataRetentionState
 from .file_summary import FileSummary
 from .parse_run_summary_metrics import ParseRunSummaryMetrics
 from .parse_run_summary_status import ParseRunSummaryStatus
@@ -56,6 +57,7 @@ class ParseRunSummary(UncheckedBaseModel):
     * `"PROCESSING"` - The file is still being processed
     * `"PROCESSED"` - The file was successfully processed
     * `"FAILED"` - The processing failed (see `failureReason` for details)
+    * `"CANCELLED"` - The run was cancelled with `POST /parse_runs/{id}/cancel`
     """
 
     failure_reason: typing_extensions.Annotated[typing.Optional[str], FieldMetadata(alias="failureReason")] = (
@@ -115,12 +117,20 @@ class ParseRunSummary(UncheckedBaseModel):
     **Availability:** Present when `status` is `"PROCESSED"`, the run was created after October 7, 2025, and the customer is on the current billing system.
     """
 
+    data_retention: typing_extensions.Annotated[
+        typing.Optional[DataRetentionState], FieldMetadata(alias="dataRetention")
+    ] = pydantic.Field(alias="dataRetention", default=None)
     created_at: typing_extensions.Annotated[CreatedAt, FieldMetadata(alias="createdAt")] = pydantic.Field(
         alias="createdAt"
     )
     updated_at: typing_extensions.Annotated[UpdatedAt, FieldMetadata(alias="updatedAt")] = pydantic.Field(
         alias="updatedAt"
     )
+    cache_hit: typing_extensions.Annotated[bool, FieldMetadata(alias="cacheHit")] = pydantic.Field(alias="cacheHit")
+    """
+    Whether this run reused cached parsed output. Read after the run completes.
+    Cache hits consume zero parsing credits. This is false when output was not reused.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

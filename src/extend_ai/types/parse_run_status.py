@@ -7,6 +7,7 @@ import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.serialization import FieldMetadata
 from ..core.unchecked_base_model import UncheckedBaseModel
+from .data_retention_state import DataRetentionState
 from .parse_run_status_status import ParseRunStatusStatus
 from .run_metadata import RunMetadata
 
@@ -60,6 +61,15 @@ class ParseRunStatus(UncheckedBaseModel):
     Any metadata that was provided when creating the parse run.
     
     **Availability:** Present when metadata was provided during creation.
+    """
+
+    data_retention: typing_extensions.Annotated[
+        typing.Optional[DataRetentionState], FieldMetadata(alias="dataRetention")
+    ] = pydantic.Field(alias="dataRetention", default=None)
+    cache_hit: typing_extensions.Annotated[bool, FieldMetadata(alias="cacheHit")] = pydantic.Field(alias="cacheHit")
+    """
+    Whether this run reused cached parsed output. Read after the run completes.
+    Cache hits consume zero parsing credits. This is false when output was not reused.
     """
 
     if IS_PYDANTIC_V2:

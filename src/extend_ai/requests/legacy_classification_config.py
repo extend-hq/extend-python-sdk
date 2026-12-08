@@ -15,12 +15,12 @@ class LegacyClassificationConfigParams(typing_extensions.TypedDict):
         typing_extensions.Annotated[LegacyClassificationConfigBaseProcessor, FieldMetadata(alias="baseProcessor")]
     ]
     """
-    The base processor to use. For classifiers, this must be either `"classification_performance"` or `"classification_light"`. See [Classification Changelog](https://docs.extend.ai/2026-02-09/model-versioning/classification/classification-performance) for more details.
+    The base processor to use. `"classification_standard"` and `"classification_instant"` are the recommended options; `"classification_performance"` and `"classification_light"` are legacy processors retained for backward compatibility. See [Classification Changelog](https://docs.extend.ai/2026-02-09/model-versioning/classification/classification-standard) for more details.
     """
 
     base_version: typing_extensions.NotRequired[typing_extensions.Annotated[str, FieldMetadata(alias="baseVersion")]]
     """
-    The version of the `"classification_performance"` or `"classification_light"` processor to use. If this is provided, the `baseProcessor` must also be provided. See [Classification Changelog](https://docs.extend.ai/2026-02-09/model-versioning/classification/classification-performance) for more details.
+    The version of the selected classification processor to use. If this is provided, the `baseProcessor` must also be provided. See [Classification Changelog](https://docs.extend.ai/2026-02-09/model-versioning/classification/classification-standard) for more details.
     """
 
     classifications: typing.Sequence[LegacyClassificationParams]

@@ -19,6 +19,16 @@ class TableCellDetailsParams(typing_extensions.TypedDict):
 
     row_index: typing_extensions.Annotated[int, FieldMetadata(alias="rowIndex")]
     column_index: typing_extensions.Annotated[int, FieldMetadata(alias="columnIndex")]
+    row_span: typing_extensions.NotRequired[typing_extensions.Annotated[int, FieldMetadata(alias="rowSpan")]]
+    """
+    The number of rows this cell spans. Set on cells from native Word and PowerPoint parsing.
+    """
+
+    column_span: typing_extensions.NotRequired[typing_extensions.Annotated[int, FieldMetadata(alias="columnSpan")]]
+    """
+    The number of columns this cell spans. Set on cells from native Word and PowerPoint parsing.
+    """
+
     cell_reference: typing_extensions.NotRequired[
         typing_extensions.Annotated[str, FieldMetadata(alias="cellReference")]
     ]

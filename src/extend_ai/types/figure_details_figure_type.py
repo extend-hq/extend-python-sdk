@@ -16,6 +16,7 @@ class FigureDetailsFigureType(enum.StrEnum):
     * `diagram`: A schematic or diagram
     * `logo`: A company or brand logo
     * `other`: Any other type of figure
+    * `model_3d`: A 3D model embedded in a Word document. Native Word parsing only; set regardless of figure classification.
     """
 
     OTHER = "other"
@@ -23,6 +24,7 @@ class FigureDetailsFigureType(enum.StrEnum):
     IMAGE = "image"
     DIAGRAM = "diagram"
     LOGO = "logo"
+    MODEL3D = "model_3d"
     _UNKNOWN = "__FIGUREDETAILSFIGURETYPE_UNKNOWN__"
     """
     This member is used for forward compatibility. If the value is not recognized by the enum, it will be stored here, and the raw value is accessible through `.value`.
@@ -41,6 +43,7 @@ class FigureDetailsFigureType(enum.StrEnum):
         image: typing.Callable[[], T_Result],
         diagram: typing.Callable[[], T_Result],
         logo: typing.Callable[[], T_Result],
+        model3d: typing.Callable[[], T_Result],
         _unknown_member: typing.Callable[[str], T_Result],
     ) -> T_Result:
         if self is FigureDetailsFigureType.OTHER:
@@ -53,4 +56,6 @@ class FigureDetailsFigureType(enum.StrEnum):
             return diagram()
         if self is FigureDetailsFigureType.LOGO:
             return logo()
+        if self is FigureDetailsFigureType.MODEL3D:
+            return model3d()
         return _unknown_member(self._value_)

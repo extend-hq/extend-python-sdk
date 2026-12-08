@@ -2,12 +2,11 @@
 
 import typing
 
-import typing_extensions
 from .workflow_step_base import WorkflowStepBaseParams
 
 
 class ValidationStepRunStepParams(WorkflowStepBaseParams):
-    type: typing_extensions.NotRequired[typing.Literal["VALIDATION"]]
+    type: typing.Literal["VALIDATION"]
     """
     The type of workflow step. Will always be `"VALIDATION"` for this step run type.
     """

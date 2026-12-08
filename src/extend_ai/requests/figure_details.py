@@ -5,6 +5,7 @@ import typing
 import typing_extensions
 from ..core.serialization import FieldMetadata
 from ..types.figure_details_figure_type import FigureDetailsFigureType
+from .figure_details_model_scene import FigureDetailsModelSceneParams
 
 
 class FigureDetailsParams(typing_extensions.TypedDict):
@@ -19,7 +20,14 @@ class FigureDetailsParams(typing_extensions.TypedDict):
 
     image_url: typing_extensions.NotRequired[typing_extensions.Annotated[str, FieldMetadata(alias="imageUrl")]]
     """
-    URL to the clipped/segmented figure image. Only set if the option `figureImageClippingEnabled` in the input is `true`, which it is by default.
+    URL to the clipped/segmented figure image. Only set if the option `figureImageClippingEnabled` in the input is `true`, which it is by default. For native Word and PowerPoint parsing, the image embedded in the source file.
+    """
+
+    preview_image_url: typing_extensions.NotRequired[
+        typing_extensions.Annotated[str, FieldMetadata(alias="previewImageUrl")]
+    ]
+    """
+    URL to a rendered preview of the figure, for embedded images that browsers can't display directly, such as EMF or WMF metafiles. Native Word and PowerPoint parsing only.
     """
 
     figure_type: typing_extensions.NotRequired[
@@ -33,4 +41,17 @@ class FigureDetailsParams(typing_extensions.TypedDict):
     * `diagram`: A schematic or diagram
     * `logo`: A company or brand logo
     * `other`: Any other type of figure
+    * `model_3d`: A 3D model embedded in a Word document. Native Word parsing only; set regardless of figure classification.
+    """
+
+    model_url: typing_extensions.NotRequired[typing_extensions.Annotated[str, FieldMetadata(alias="modelUrl")]]
+    """
+    URL to the 3D model embedded in the source document, as a binary glTF (`.glb`) file. Native Word parsing only; set when `figureType` is `model_3d`, in which case `imageUrl` and `previewImageUrl` are not set.
+    """
+
+    model_scene: typing_extensions.NotRequired[
+        typing_extensions.Annotated[FigureDetailsModelSceneParams, FieldMetadata(alias="modelScene")]
+    ]
+    """
+    How the 3D model is placed in the source document. Native Word parsing only; set when `figureType` is `model_3d`.
     """

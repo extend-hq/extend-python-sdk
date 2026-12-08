@@ -63,3 +63,17 @@ class ParseConfigParams(typing_extensions.TypedDict):
     advanced_options: typing_extensions.NotRequired[
         typing_extensions.Annotated[ParseConfigAdvancedOptionsParams, FieldMetadata(alias="advancedOptions")]
     ]
+    use_cache: typing_extensions.NotRequired[typing_extensions.Annotated[bool, FieldMetadata(alias="useCache")]]
+    """
+    Opt in to parsed output caching for direct and batch parse runs. Set to true on both
+    the initial and subsequent requests to reuse completed output for identical document
+    content and effective parsing settings in the same organization, workspace, and environment.
+    A cache hit creates a new run with `cacheHit: true` and zero parsing credits.
+    A miss falls back to normal parsing and billing. Omit or set to false to bypass the cache.
+    
+    Entries are eligible for reuse for up to seven days, or the applicable retention period
+    if shorter. Zero data retention disables caching. This option does not enable caching
+    for parsing inside other processors or workflows.
+    
+    See [Parsed Output Caching](https://docs.extend.ai/parsing/caching) for matching rules and SDK examples.
+    """
