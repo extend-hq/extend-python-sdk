@@ -8,7 +8,7 @@ from .workflow_step_base import WorkflowStepBase
 
 
 class SplitStepRunStep(WorkflowStepBase):
-    type: typing.Optional[typing.Literal["SPLIT"]] = pydantic.Field(default=None)
+    type: typing.Literal["SPLIT"] = pydantic.Field(default="SPLIT")
     """
     The type of workflow step. Will always be `"SPLIT"` for this step run type.
     """

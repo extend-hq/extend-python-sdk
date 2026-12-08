@@ -88,6 +88,9 @@ if typing.TYPE_CHECKING:
     from .created_by_user import CreatedByUser
     from .data_retention import DataRetention
     from .data_retention_mode import DataRetentionMode
+    from .data_retention_state import DataRetentionState
+    from .data_retention_state_mode import DataRetentionStateMode
+    from .data_retention_state_status import DataRetentionStateStatus
     from .detect_form_request_file import DetectFormRequestFile
     from .edit_bounding_box import EditBoundingBox
     from .edit_conditional_clause import EditConditionalClause
@@ -230,6 +233,7 @@ if typing.TYPE_CHECKING:
     from .extractor_version_summary import ExtractorVersionSummary
     from .figure_details import FigureDetails
     from .figure_details_figure_type import FigureDetailsFigureType
+    from .figure_details_model_scene import FigureDetailsModelScene
     from .file import File
     from .file_contents import FileContents
     from .file_contents_pages_item import FileContentsPagesItem
@@ -358,6 +362,9 @@ if typing.TYPE_CHECKING:
     from .merge_extract_step_run_step import MergeExtractStepRunStep
     from .multi_file_run_package import MultiFileRunPackage
     from .multi_file_run_package_files_item import MultiFileRunPackageFilesItem
+    from .multifile_file_from_id import MultifileFileFromId
+    from .multifile_file_from_url import MultifileFileFromUrl
+    from .multifile_run_file_summary import MultifileRunFileSummary
     from .next_page_token import NextPageToken
     from .page_ranges import PageRanges
     from .page_ranges_item import PageRangesItem
@@ -370,6 +377,7 @@ if typing.TYPE_CHECKING:
         ParseConfigAdvancedOptionsFormattingDetectionItem,
     )
     from .parse_config_advanced_options_image_conversion_quality import ParseConfigAdvancedOptionsImageConversionQuality
+    from .parse_config_advanced_options_require_only_native_item import ParseConfigAdvancedOptionsRequireOnlyNativeItem
     from .parse_config_advanced_options_return_ocr import ParseConfigAdvancedOptionsReturnOcr
     from .parse_config_advanced_options_text_extraction_method import ParseConfigAdvancedOptionsTextExtractionMethod
     from .parse_config_block_options import ParseConfigBlockOptions
@@ -419,6 +427,16 @@ if typing.TYPE_CHECKING:
     from .parse_step_run import ParseStepRun
     from .parse_step_run_step import ParseStepRunStep
     from .polygon import Polygon
+    from .presentation_block_source import PresentationBlockSource
+    from .presentation_block_source_details import PresentationBlockSourceDetails
+    from .presentation_comment import PresentationComment
+    from .presentation_comment_reply import PresentationCommentReply
+    from .presentation_parse_metadata import PresentationParseMetadata
+    from .presentation_slide import PresentationSlide
+    from .presentation_source_ref import PresentationSourceRef
+    from .presentation_source_ref_story import PresentationSourceRefStory
+    from .presentation_text_span import PresentationTextSpan
+    from .presentation_warning import PresentationWarning
     from .processor_run_status import ProcessorRunStatus
     from .processor_version_string import ProcessorVersionString
     from .provided_classify_output import ProvidedClassifyOutput
@@ -465,6 +483,7 @@ if typing.TYPE_CHECKING:
     from .split_base_processor import SplitBaseProcessor
     from .split_classification import SplitClassification
     from .split_classifications import SplitClassifications
+    from .split_confidence import SplitConfidence
     from .split_config import SplitConfig
     from .split_output import SplitOutput
     from .split_output_splits_item import SplitOutputSplitsItem
@@ -627,6 +646,16 @@ if typing.TYPE_CHECKING:
     from .webhook_subscription import WebhookSubscription
     from .webhook_subscription_event_type import WebhookSubscriptionEventType
     from .webhook_subscription_resource_type import WebhookSubscriptionResourceType
+    from .word_block_source import WordBlockSource
+    from .word_block_source_details import WordBlockSourceDetails
+    from .word_comment import WordComment
+    from .word_parse_metadata import WordParseMetadata
+    from .word_review_target import WordReviewTarget
+    from .word_revision import WordRevision
+    from .word_revision_kind import WordRevisionKind
+    from .word_revision_scope import WordRevisionScope
+    from .word_source_ref import WordSourceRef
+    from .word_text_span import WordTextSpan
     from .workflow import Workflow
     from .workflow_created_webhook_event import WorkflowCreatedWebhookEvent
     from .workflow_deleted_webhook_event import WorkflowDeletedWebhookEvent
@@ -749,6 +778,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreatedBy_User": ".created_by",
     "DataRetention": ".data_retention",
     "DataRetentionMode": ".data_retention_mode",
+    "DataRetentionState": ".data_retention_state",
+    "DataRetentionStateMode": ".data_retention_state_mode",
+    "DataRetentionStateStatus": ".data_retention_state_status",
     "DetectFormRequestFile": ".detect_form_request_file",
     "EditBoundingBox": ".edit_bounding_box",
     "EditConditionalClause": ".edit_conditional_clause",
@@ -873,6 +905,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ExtractorVersionSummary": ".extractor_version_summary",
     "FigureDetails": ".figure_details",
     "FigureDetailsFigureType": ".figure_details_figure_type",
+    "FigureDetailsModelScene": ".figure_details_model_scene",
     "File": ".file",
     "FileContents": ".file_contents",
     "FileContentsPagesItem": ".file_contents_pages_item",
@@ -987,6 +1020,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "MergeExtractStepRunStep": ".merge_extract_step_run_step",
     "MultiFileRunPackage": ".multi_file_run_package",
     "MultiFileRunPackageFilesItem": ".multi_file_run_package_files_item",
+    "MultifileFileFromId": ".multifile_file_from_id",
+    "MultifileFileFromUrl": ".multifile_file_from_url",
+    "MultifileRunFileSummary": ".multifile_run_file_summary",
     "NextPageToken": ".next_page_token",
     "PageRanges": ".page_ranges",
     "PageRangesItem": ".page_ranges_item",
@@ -997,6 +1033,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ParseConfigAdvancedOptionsExcelParsingMode": ".parse_config_advanced_options_excel_parsing_mode",
     "ParseConfigAdvancedOptionsFormattingDetectionItem": ".parse_config_advanced_options_formatting_detection_item",
     "ParseConfigAdvancedOptionsImageConversionQuality": ".parse_config_advanced_options_image_conversion_quality",
+    "ParseConfigAdvancedOptionsRequireOnlyNativeItem": ".parse_config_advanced_options_require_only_native_item",
     "ParseConfigAdvancedOptionsReturnOcr": ".parse_config_advanced_options_return_ocr",
     "ParseConfigAdvancedOptionsTextExtractionMethod": ".parse_config_advanced_options_text_extraction_method",
     "ParseConfigBlockOptions": ".parse_config_block_options",
@@ -1044,6 +1081,16 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ParseStepRun": ".parse_step_run",
     "ParseStepRunStep": ".parse_step_run_step",
     "Polygon": ".polygon",
+    "PresentationBlockSource": ".presentation_block_source",
+    "PresentationBlockSourceDetails": ".presentation_block_source_details",
+    "PresentationComment": ".presentation_comment",
+    "PresentationCommentReply": ".presentation_comment_reply",
+    "PresentationParseMetadata": ".presentation_parse_metadata",
+    "PresentationSlide": ".presentation_slide",
+    "PresentationSourceRef": ".presentation_source_ref",
+    "PresentationSourceRefStory": ".presentation_source_ref_story",
+    "PresentationTextSpan": ".presentation_text_span",
+    "PresentationWarning": ".presentation_warning",
     "ProcessorRunStatus": ".processor_run_status",
     "ProcessorVersionString": ".processor_version_string",
     "ProvidedClassifyOutput": ".provided_classify_output",
@@ -1090,6 +1137,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SplitBaseProcessor": ".split_base_processor",
     "SplitClassification": ".split_classification",
     "SplitClassifications": ".split_classifications",
+    "SplitConfidence": ".split_confidence",
     "SplitConfig": ".split_config",
     "SplitOutput": ".split_output",
     "SplitOutputSplitsItem": ".split_output_splits_item",
@@ -1246,6 +1294,16 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WebhookSubscription": ".webhook_subscription",
     "WebhookSubscriptionEventType": ".webhook_subscription_event_type",
     "WebhookSubscriptionResourceType": ".webhook_subscription_resource_type",
+    "WordBlockSource": ".word_block_source",
+    "WordBlockSourceDetails": ".word_block_source_details",
+    "WordComment": ".word_comment",
+    "WordParseMetadata": ".word_parse_metadata",
+    "WordReviewTarget": ".word_review_target",
+    "WordRevision": ".word_revision",
+    "WordRevisionKind": ".word_revision_kind",
+    "WordRevisionScope": ".word_revision_scope",
+    "WordSourceRef": ".word_source_ref",
+    "WordTextSpan": ".word_text_span",
     "Workflow": ".workflow",
     "WorkflowCreatedWebhookEvent": ".workflow_created_webhook_event",
     "WorkflowDeletedWebhookEvent": ".workflow_deleted_webhook_event",
@@ -1390,6 +1448,9 @@ __all__ = [
     "CreatedBy_User",
     "DataRetention",
     "DataRetentionMode",
+    "DataRetentionState",
+    "DataRetentionStateMode",
+    "DataRetentionStateStatus",
     "DetectFormRequestFile",
     "EditBoundingBox",
     "EditConditionalClause",
@@ -1514,6 +1575,7 @@ __all__ = [
     "ExtractorVersionSummary",
     "FigureDetails",
     "FigureDetailsFigureType",
+    "FigureDetailsModelScene",
     "File",
     "FileContents",
     "FileContentsPagesItem",
@@ -1628,6 +1690,9 @@ __all__ = [
     "MergeExtractStepRunStep",
     "MultiFileRunPackage",
     "MultiFileRunPackageFilesItem",
+    "MultifileFileFromId",
+    "MultifileFileFromUrl",
+    "MultifileRunFileSummary",
     "NextPageToken",
     "PageRanges",
     "PageRangesItem",
@@ -1638,6 +1703,7 @@ __all__ = [
     "ParseConfigAdvancedOptionsExcelParsingMode",
     "ParseConfigAdvancedOptionsFormattingDetectionItem",
     "ParseConfigAdvancedOptionsImageConversionQuality",
+    "ParseConfigAdvancedOptionsRequireOnlyNativeItem",
     "ParseConfigAdvancedOptionsReturnOcr",
     "ParseConfigAdvancedOptionsTextExtractionMethod",
     "ParseConfigBlockOptions",
@@ -1685,6 +1751,16 @@ __all__ = [
     "ParseStepRun",
     "ParseStepRunStep",
     "Polygon",
+    "PresentationBlockSource",
+    "PresentationBlockSourceDetails",
+    "PresentationComment",
+    "PresentationCommentReply",
+    "PresentationParseMetadata",
+    "PresentationSlide",
+    "PresentationSourceRef",
+    "PresentationSourceRefStory",
+    "PresentationTextSpan",
+    "PresentationWarning",
     "ProcessorRunStatus",
     "ProcessorVersionString",
     "ProvidedClassifyOutput",
@@ -1731,6 +1807,7 @@ __all__ = [
     "SplitBaseProcessor",
     "SplitClassification",
     "SplitClassifications",
+    "SplitConfidence",
     "SplitConfig",
     "SplitOutput",
     "SplitOutputSplitsItem",
@@ -1887,6 +1964,16 @@ __all__ = [
     "WebhookSubscription",
     "WebhookSubscriptionEventType",
     "WebhookSubscriptionResourceType",
+    "WordBlockSource",
+    "WordBlockSourceDetails",
+    "WordComment",
+    "WordParseMetadata",
+    "WordReviewTarget",
+    "WordRevision",
+    "WordRevisionKind",
+    "WordRevisionScope",
+    "WordSourceRef",
+    "WordTextSpan",
     "Workflow",
     "WorkflowCreatedWebhookEvent",
     "WorkflowDeletedWebhookEvent",

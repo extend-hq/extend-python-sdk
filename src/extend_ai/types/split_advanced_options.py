@@ -61,6 +61,15 @@ class SplitAdvancedOptions(UncheckedBaseModel):
     **Availability:** all `splitting_performance` versions and `splitting_light` >= 1.3.0
     """
 
+    confidence_scoring_enabled: typing_extensions.Annotated[
+        typing.Optional[bool], FieldMetadata(alias="confidenceScoringEnabled")
+    ] = pydantic.Field(alias="confidenceScoringEnabled", default=None)
+    """
+    When enabled, returns a `confidence` level (`"low"`, `"medium"`, or `"high"`) on each split in `output.splits`. Adds +0.25 credits per page.
+    
+    **Availability:** Supported on `splitting_performance` >= 1.6.2 and `splitting_light` >= 1.5.0. On other splitter versions, this setting has no effect and is not billed.
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
     else:

@@ -23,6 +23,8 @@ class BlockType(enum.StrEnum):
     * `"formula"` - Mathematical formulas and equations
     * `"header"` - Page headers
     * `"footer"` - Page footers
+    * `"watermark"` - Watermarks. Native Word parsing only.
+    * `"legend"` - Figure and table captions. Native Word parsing only.
     """
 
     TEXT = "text"
@@ -38,6 +40,8 @@ class BlockType(enum.StrEnum):
     FORMULA = "formula"
     HEADER = "header"
     FOOTER = "footer"
+    WATERMARK = "watermark"
+    LEGEND = "legend"
     _UNKNOWN = "__BLOCKTYPE_UNKNOWN__"
     """
     This member is used for forward compatibility. If the value is not recognized by the enum, it will be stored here, and the raw value is accessible through `.value`.
@@ -64,6 +68,8 @@ class BlockType(enum.StrEnum):
         formula: typing.Callable[[], T_Result],
         header: typing.Callable[[], T_Result],
         footer: typing.Callable[[], T_Result],
+        watermark: typing.Callable[[], T_Result],
+        legend: typing.Callable[[], T_Result],
         _unknown_member: typing.Callable[[str], T_Result],
     ) -> T_Result:
         if self is BlockType.TEXT:
@@ -92,4 +98,8 @@ class BlockType(enum.StrEnum):
             return header()
         if self is BlockType.FOOTER:
             return footer()
+        if self is BlockType.WATERMARK:
+            return watermark()
+        if self is BlockType.LEGEND:
+            return legend()
         return _unknown_member(self._value_)

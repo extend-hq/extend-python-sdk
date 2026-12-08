@@ -11,6 +11,7 @@ from .created_at import CreatedAt
 from .extractor_summary import ExtractorSummary
 from .extractor_version_summary import ExtractorVersionSummary
 from .file_summary import FileSummary
+from .multifile_run_file_summary import MultifileRunFileSummary
 from .processor_run_status import ProcessorRunStatus
 from .run_metadata import RunMetadata
 from .run_usage_summary import RunUsageSummary
@@ -103,9 +104,9 @@ class ExtractRunSummary(UncheckedBaseModel):
     The file that was processed. `null` for multifile runs (use `files` instead), and `null` when the file could not be accessed or processed (for example, a run that failed during file ingestion).
     """
 
-    files: typing.Optional[typing.List[FileSummary]] = pydantic.Field(default=None)
+    files: typing.Optional[typing.List[MultifileRunFileSummary]] = pydantic.Field(default=None)
     """
-    The files that were processed, in the order they were submitted. Only populated for multifile runs (created with `package`).
+    The files that were processed, in the order they were submitted. Only populated for multifile runs (created with `package`). Each entry carries the `pageRanges` that were applied to that file.
     
     For single-file runs, this is `null` — use `file` instead.
     """

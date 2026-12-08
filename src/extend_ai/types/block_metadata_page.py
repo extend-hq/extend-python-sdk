@@ -9,7 +9,7 @@ from ..core.unchecked_base_model import UncheckedBaseModel
 
 class BlockMetadataPage(UncheckedBaseModel):
     """
-    Information about the page this block appears on.
+    Information about the page this block appears on. Not set on blocks from native Word parsing, which has no pages. On blocks from native PowerPoint parsing, `number` is the 1-based slide number and `width`/`height` are the slide size in pixels at 96 DPI (1280 × 720 for a standard 16:9 slide).
     """
 
     number: int = pydantic.Field()

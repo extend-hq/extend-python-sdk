@@ -8,6 +8,7 @@ from ..types.created_at import CreatedAt
 from ..types.parse_run_summary_status import ParseRunSummaryStatus
 from ..types.run_metadata import RunMetadata
 from ..types.updated_at import UpdatedAt
+from .data_retention_state import DataRetentionStateParams
 from .file_summary import FileSummaryParams
 from .parse_run_summary_metrics import ParseRunSummaryMetricsParams
 from .run_usage_summary import RunUsageSummaryParams
@@ -51,6 +52,7 @@ class ParseRunSummaryParams(typing_extensions.TypedDict):
     * `"PROCESSING"` - The file is still being processed
     * `"PROCESSED"` - The file was successfully processed
     * `"FAILED"` - The processing failed (see `failureReason` for details)
+    * `"CANCELLED"` - The run was cancelled with `POST /parse_runs/{id}/cancel`
     """
 
     failure_reason: typing_extensions.Annotated[typing.Optional[str], FieldMetadata(alias="failureReason")]
@@ -106,5 +108,13 @@ class ParseRunSummaryParams(typing_extensions.TypedDict):
     **Availability:** Present when `status` is `"PROCESSED"`, the run was created after October 7, 2025, and the customer is on the current billing system.
     """
 
+    data_retention: typing_extensions.NotRequired[
+        typing_extensions.Annotated[DataRetentionStateParams, FieldMetadata(alias="dataRetention")]
+    ]
     created_at: typing_extensions.Annotated[CreatedAt, FieldMetadata(alias="createdAt")]
     updated_at: typing_extensions.Annotated[UpdatedAt, FieldMetadata(alias="updatedAt")]
+    cache_hit: typing_extensions.Annotated[bool, FieldMetadata(alias="cacheHit")]
+    """
+    Whether this run reused cached parsed output. Read after the run completes.
+    Cache hits consume zero parsing credits. This is false when output was not reused.
+    """

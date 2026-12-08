@@ -8,7 +8,7 @@ from .workflow_step_base import WorkflowStepBase
 
 
 class RuleValidationStepRunStep(WorkflowStepBase):
-    type: typing.Optional[typing.Literal["RULE_VALIDATION"]] = pydantic.Field(default=None)
+    type: typing.Literal["RULE_VALIDATION"] = pydantic.Field(default="RULE_VALIDATION")
     """
     The type of workflow step. Will always be `"RULE_VALIDATION"` for this step run type.
     """

@@ -24,6 +24,20 @@ class TableCellDetails(UncheckedBaseModel):
     column_index: typing_extensions.Annotated[int, FieldMetadata(alias="columnIndex")] = pydantic.Field(
         alias="columnIndex"
     )
+    row_span: typing_extensions.Annotated[typing.Optional[int], FieldMetadata(alias="rowSpan")] = pydantic.Field(
+        alias="rowSpan", default=None
+    )
+    """
+    The number of rows this cell spans. Set on cells from native Word and PowerPoint parsing.
+    """
+
+    column_span: typing_extensions.Annotated[typing.Optional[int], FieldMetadata(alias="columnSpan")] = pydantic.Field(
+        alias="columnSpan", default=None
+    )
+    """
+    The number of columns this cell spans. Set on cells from native Word and PowerPoint parsing.
+    """
+
     cell_reference: typing_extensions.Annotated[typing.Optional[str], FieldMetadata(alias="cellReference")] = (
         pydantic.Field(alias="cellReference", default=None)
     )

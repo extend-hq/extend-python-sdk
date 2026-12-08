@@ -1,5 +1,5 @@
 {
-  "cliVersion": "5.41.0",
+  "cliVersion": "5.216.0",
   "generatorName": "fernapi/fern-python-sdk",
   "generatorVersion": "4.53.0",
   "generatorConfig": {
@@ -12,6 +12,6 @@
       "enum_type": "forward_compatible_python_enums"
     }
   },
-  "originGitCommit": "11470b89de905a0bf820829832659273a9845e5b",
-  "sdkVersion": "1.21.0"
+  "originGitCommit": "7decc4126527b957397a475935264a7ce2a2cc87",
+  "sdkVersion": "1.22.0"
 }

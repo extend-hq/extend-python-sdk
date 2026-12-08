@@ -2,12 +2,11 @@
 
 import typing
 
-import typing_extensions
 from .workflow_step_base import WorkflowStepBaseParams
 
 
 class RouterStepRunStepParams(WorkflowStepBaseParams):
-    type: typing_extensions.NotRequired[typing.Literal["ROUTER"]]
+    type: typing.Literal["ROUTER"]
     """
     The type of workflow step. Will always be `"ROUTER"` for this step run type.
     """

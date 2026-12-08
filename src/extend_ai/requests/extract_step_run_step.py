@@ -2,12 +2,11 @@
 
 import typing
 
-import typing_extensions
 from .workflow_step_base import WorkflowStepBaseParams
 
 
 class ExtractStepRunStepParams(WorkflowStepBaseParams):
-    type: typing_extensions.NotRequired[typing.Literal["EXTRACT"]]
+    type: typing.Literal["EXTRACT"]
     """
     The type of workflow step. Will always be `"EXTRACT"` for this step run type.
     """

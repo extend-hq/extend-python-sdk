@@ -15,6 +15,8 @@ from .block_polygon_item import BlockPolygonItem
 from .block_source import BlockSource
 from .block_type import BlockType
 from .bounding_box import BoundingBox
+from .presentation_block_source import PresentationBlockSource
+from .word_block_source import WordBlockSource
 
 
 class Block(UncheckedBaseModel):
@@ -39,7 +41,7 @@ class Block(UncheckedBaseModel):
     """
     The type of block:
     * `"text"` - Regular text content
-    * `"heading"` - Section or document headings 
+    * `"heading"` - Section or document headings
     * `"section_heading"` - Subsection headings
     * `"table"` - Tabular data with rows and columns
     * `"figure"` - Images, charts, diagrams, or logos
@@ -51,6 +53,8 @@ class Block(UncheckedBaseModel):
     * `"formula"` - Mathematical formulas and equations
     * `"header"` - Page headers
     * `"footer"` - Page footers
+    * `"watermark"` - Watermarks. Native Word parsing only.
+    * `"legend"` - Figure and table captions. Native Word parsing only.
     """
 
     content: str = pydantic.Field()
@@ -70,19 +74,33 @@ class Block(UncheckedBaseModel):
 
     polygon: typing.Optional[typing.List[BlockPolygonItem]] = pydantic.Field(default=None)
     """
-    An array of points defining the polygon that bounds the block. Omitted on blocks that carry a `source` anchor.
+    An array of points defining the polygon that bounds the block. Omitted on blocks that carry a `source`, `wordSource`, or `presentationSource` anchor.
     """
 
     bounding_box: typing_extensions.Annotated[typing.Optional[BoundingBox], FieldMetadata(alias="boundingBox")] = (
         pydantic.Field(alias="boundingBox", default=None)
     )
     """
-    A simplified bounding box for the block. Omitted on blocks that carry a `source` anchor.
+    A simplified bounding box for the block. Omitted on blocks that carry a `source`, `wordSource`, or `presentationSource` anchor.
     """
 
     source: typing.Optional[BlockSource] = pydantic.Field(default=None)
     """
     The byte range this block came from in the uploaded file, measured in the encoding reported by `output.metadata.sourceEncoding`. Replaces `polygon`/`boundingBox`. Only set for HTML input when `advancedOptions.htmlSourceAnchors` is enabled.
+    """
+
+    word_source: typing_extensions.Annotated[typing.Optional[WordBlockSource], FieldMetadata(alias="wordSource")] = (
+        pydantic.Field(alias="wordSource", default=None)
+    )
+    """
+    Where this block came from in the uploaded Word file. Replaces `polygon`/`boundingBox`. Only set when the file is parsed natively with `advancedOptions.requireOnlyNative` including `word`.
+    """
+
+    presentation_source: typing_extensions.Annotated[
+        typing.Optional[PresentationBlockSource], FieldMetadata(alias="presentationSource")
+    ] = pydantic.Field(alias="presentationSource", default=None)
+    """
+    Where this block came from in the uploaded PowerPoint file. Replaces `polygon`/`boundingBox`. Only set when the file is parsed natively with `advancedOptions.requireOnlyNative` including `powerpoint`.
     """
 
     children: typing.Optional[typing.List["Block"]] = pydantic.Field(default=None)

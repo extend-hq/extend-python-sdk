@@ -68,6 +68,22 @@ class ParseConfig(UncheckedBaseModel):
     advanced_options: typing_extensions.Annotated[
         typing.Optional[ParseConfigAdvancedOptions], FieldMetadata(alias="advancedOptions")
     ] = pydantic.Field(alias="advancedOptions", default=None)
+    use_cache: typing_extensions.Annotated[typing.Optional[bool], FieldMetadata(alias="useCache")] = pydantic.Field(
+        alias="useCache", default=None
+    )
+    """
+    Opt in to parsed output caching for direct and batch parse runs. Set to true on both
+    the initial and subsequent requests to reuse completed output for identical document
+    content and effective parsing settings in the same organization, workspace, and environment.
+    A cache hit creates a new run with `cacheHit: true` and zero parsing credits.
+    A miss falls back to normal parsing and billing. Omit or set to false to bypass the cache.
+    
+    Entries are eligible for reuse for up to seven days, or the applicable retention period
+    if shorter. Zero data retention disables caching. This option does not enable caching
+    for parsing inside other processors or workflows.
+    
+    See [Parsed Output Caching](https://docs.extend.ai/parsing/caching) for matching rules and SDK examples.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

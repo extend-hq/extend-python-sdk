@@ -2,7 +2,7 @@
 
 import typing
 
-from .file_from_id import FileFromIdParams
-from .file_from_url import FileFromUrlParams
+from .multifile_file_from_id import MultifileFileFromIdParams
+from .multifile_file_from_url import MultifileFileFromUrlParams
 
-MultiFileRunPackageFilesItemParams = typing.Union[FileFromUrlParams, FileFromIdParams]
+MultiFileRunPackageFilesItemParams = typing.Union[MultifileFileFromUrlParams, MultifileFileFromIdParams]

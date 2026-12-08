@@ -8,7 +8,7 @@ from .workflow_step_base import WorkflowStepBase
 
 
 class ClassifyStepRunStep(WorkflowStepBase):
-    type: typing.Optional[typing.Literal["CLASSIFY"]] = pydantic.Field(default=None)
+    type: typing.Literal["CLASSIFY"] = pydantic.Field(default="CLASSIFY")
     """
     The type of workflow step. Will always be `"CLASSIFY"` for this step run type.
     """

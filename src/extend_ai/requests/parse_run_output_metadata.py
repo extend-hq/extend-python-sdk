@@ -7,6 +7,8 @@ from ..core.serialization import FieldMetadata
 from ..types.parse_run_output_metadata_source_encoding import ParseRunOutputMetadataSourceEncoding
 from .parse_run_output_metadata_language_detected import ParseRunOutputMetadataLanguageDetectedParams
 from .parse_run_output_metadata_pages_item import ParseRunOutputMetadataPagesItemParams
+from .presentation_parse_metadata import PresentationParseMetadataParams
+from .word_parse_metadata import WordParseMetadataParams
 
 
 class ParseRunOutputMetadataParams(typing_extensions.TypedDict):
@@ -49,4 +51,14 @@ class ParseRunOutputMetadataParams(typing_extensions.TypedDict):
     The languages detected in the document. Set for every supported file type, regardless of how the file was parsed.
     
     `null` when no reliable detection was possible because the document did not contain enough characters for the detector to reach a conclusion. This can happen on numeric-only documents such as ledgers or forms of bare amounts and dates. Omitted when the parse run completed before language detection was introduced.
+    """
+
+    word: typing_extensions.NotRequired[WordParseMetadataParams]
+    """
+    Document-level output from native Word parsing, including comments and tracked changes. Only set when a Word file is parsed natively with `advancedOptions.requireOnlyNative`.
+    """
+
+    presentation: typing_extensions.NotRequired[PresentationParseMetadataParams]
+    """
+    Document-level output from native PowerPoint parsing, including slides and comments. Only set when a PowerPoint file is parsed natively with `advancedOptions.requireOnlyNative`.
     """

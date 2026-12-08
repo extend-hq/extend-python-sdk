@@ -14,12 +14,14 @@ class ParseRunStatusEnum(enum.StrEnum):
     * `"PROCESSING"` - The file is still being processed
     * `"PROCESSED"` - The file was successfully processed
     * `"FAILED"` - The processing failed (see `failureReason` for details)
+    * `"CANCELLED"` - The run was cancelled with `POST /parse_runs/{id}/cancel`
     """
 
     PENDING = "PENDING"
     PROCESSING = "PROCESSING"
     PROCESSED = "PROCESSED"
     FAILED = "FAILED"
+    CANCELLED = "CANCELLED"
     _UNKNOWN = "__PARSERUNSTATUSENUM_UNKNOWN__"
     """
     This member is used for forward compatibility. If the value is not recognized by the enum, it will be stored here, and the raw value is accessible through `.value`.
@@ -37,6 +39,7 @@ class ParseRunStatusEnum(enum.StrEnum):
         processing: typing.Callable[[], T_Result],
         processed: typing.Callable[[], T_Result],
         failed: typing.Callable[[], T_Result],
+        cancelled: typing.Callable[[], T_Result],
         _unknown_member: typing.Callable[[str], T_Result],
     ) -> T_Result:
         if self is ParseRunStatusEnum.PENDING:
@@ -47,4 +50,6 @@ class ParseRunStatusEnum(enum.StrEnum):
             return processed()
         if self is ParseRunStatusEnum.FAILED:
             return failed()
+        if self is ParseRunStatusEnum.CANCELLED:
+            return cancelled()
         return _unknown_member(self._value_)

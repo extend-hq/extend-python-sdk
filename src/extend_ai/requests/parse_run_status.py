@@ -6,6 +6,7 @@ import typing_extensions
 from ..core.serialization import FieldMetadata
 from ..types.parse_run_status_status import ParseRunStatusStatus
 from ..types.run_metadata import RunMetadata
+from .data_retention_state import DataRetentionStateParams
 
 
 class ParseRunStatusParams(typing_extensions.TypedDict):
@@ -55,4 +56,13 @@ class ParseRunStatusParams(typing_extensions.TypedDict):
     Any metadata that was provided when creating the parse run.
     
     **Availability:** Present when metadata was provided during creation.
+    """
+
+    data_retention: typing_extensions.NotRequired[
+        typing_extensions.Annotated[DataRetentionStateParams, FieldMetadata(alias="dataRetention")]
+    ]
+    cache_hit: typing_extensions.Annotated[bool, FieldMetadata(alias="cacheHit")]
+    """
+    Whether this run reused cached parsed output. Read after the run completes.
+    Cache hits consume zero parsing credits. This is false when output was not reused.
     """
