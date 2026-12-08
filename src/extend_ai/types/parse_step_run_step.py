@@ -8,7 +8,7 @@ from .workflow_step_base import WorkflowStepBase
 
 
 class ParseStepRunStep(WorkflowStepBase):
-    type: typing.Optional[typing.Literal["PARSE"]] = pydantic.Field(default=None)
+    type: typing.Literal["PARSE"] = pydantic.Field(default="PARSE")
     """
     The type of workflow step. Will always be `"PARSE"` for this step run type.
     """

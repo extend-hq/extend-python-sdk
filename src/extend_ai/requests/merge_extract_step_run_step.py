@@ -2,12 +2,11 @@
 
 import typing
 
-import typing_extensions
 from .workflow_step_base import WorkflowStepBaseParams
 
 
 class MergeExtractStepRunStepParams(WorkflowStepBaseParams):
-    type: typing_extensions.NotRequired[typing.Literal["MERGE_EXTRACT"]]
+    type: typing.Literal["MERGE_EXTRACT"]
     """
     The type of workflow step. Will always be `"MERGE_EXTRACT"` for this step run type.
     """

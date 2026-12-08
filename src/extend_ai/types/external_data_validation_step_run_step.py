@@ -8,7 +8,7 @@ from .workflow_step_base import WorkflowStepBase
 
 
 class ExternalDataValidationStepRunStep(WorkflowStepBase):
-    type: typing.Optional[typing.Literal["EXTERNAL_DATA_VALIDATION"]] = pydantic.Field(default=None)
+    type: typing.Literal["EXTERNAL_DATA_VALIDATION"] = pydantic.Field(default="EXTERNAL_DATA_VALIDATION")
     """
     The type of workflow step. Will always be `"EXTERNAL_DATA_VALIDATION"` for this step run type.
     """

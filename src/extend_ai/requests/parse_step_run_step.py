@@ -2,12 +2,11 @@
 
 import typing
 
-import typing_extensions
 from .workflow_step_base import WorkflowStepBaseParams
 
 
 class ParseStepRunStepParams(WorkflowStepBaseParams):
-    type: typing_extensions.NotRequired[typing.Literal["PARSE"]]
+    type: typing.Literal["PARSE"]
     """
     The type of workflow step. Will always be `"PARSE"` for this step run type.
     """

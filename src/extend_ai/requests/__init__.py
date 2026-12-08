@@ -75,6 +75,7 @@ if typing.TYPE_CHECKING:
     from .created_by_api_key import CreatedByApiKeyParams
     from .created_by_user import CreatedByUserParams
     from .data_retention import DataRetentionParams
+    from .data_retention_state import DataRetentionStateParams
     from .detect_form_request_file import DetectFormRequestFileParams
     from .edit_bounding_box import EditBoundingBoxParams
     from .edit_conditional_clause import EditConditionalClauseParams
@@ -191,6 +192,7 @@ if typing.TYPE_CHECKING:
     from .extractor_version_published_webhook_event import ExtractorVersionPublishedWebhookEventParams
     from .extractor_version_summary import ExtractorVersionSummaryParams
     from .figure_details import FigureDetailsParams
+    from .figure_details_model_scene import FigureDetailsModelSceneParams
     from .file import FileParams
     from .file_contents import FileContentsParams
     from .file_contents_pages_item import FileContentsPagesItemParams
@@ -280,6 +282,9 @@ if typing.TYPE_CHECKING:
     from .merge_extract_step_run_step import MergeExtractStepRunStepParams
     from .multi_file_run_package import MultiFileRunPackageParams
     from .multi_file_run_package_files_item import MultiFileRunPackageFilesItemParams
+    from .multifile_file_from_id import MultifileFileFromIdParams
+    from .multifile_file_from_url import MultifileFileFromUrlParams
+    from .multifile_run_file_summary import MultifileRunFileSummaryParams
     from .page_ranges import PageRangesParams
     from .page_ranges_item import PageRangesItemParams
     from .parent_split import ParentSplitParams
@@ -326,6 +331,15 @@ if typing.TYPE_CHECKING:
     from .parse_step_run import ParseStepRunParams
     from .parse_step_run_step import ParseStepRunStepParams
     from .polygon import PolygonParams
+    from .presentation_block_source import PresentationBlockSourceParams
+    from .presentation_block_source_details import PresentationBlockSourceDetailsParams
+    from .presentation_comment import PresentationCommentParams
+    from .presentation_comment_reply import PresentationCommentReplyParams
+    from .presentation_parse_metadata import PresentationParseMetadataParams
+    from .presentation_slide import PresentationSlideParams
+    from .presentation_source_ref import PresentationSourceRefParams
+    from .presentation_text_span import PresentationTextSpanParams
+    from .presentation_warning import PresentationWarningParams
     from .provided_classify_output import ProvidedClassifyOutputParams
     from .provided_extract_output import ProvidedExtractOutputParams
     from .provided_processor_output import ProvidedProcessorOutputParams
@@ -506,6 +520,14 @@ if typing.TYPE_CHECKING:
     from .webhook_payload_options import WebhookPayloadOptionsParams
     from .webhook_response_step_definition import WebhookResponseStepDefinitionParams
     from .webhook_subscription import WebhookSubscriptionParams
+    from .word_block_source import WordBlockSourceParams
+    from .word_block_source_details import WordBlockSourceDetailsParams
+    from .word_comment import WordCommentParams
+    from .word_parse_metadata import WordParseMetadataParams
+    from .word_review_target import WordReviewTargetParams
+    from .word_revision import WordRevisionParams
+    from .word_source_ref import WordSourceRefParams
+    from .word_text_span import WordTextSpanParams
     from .workflow import WorkflowParams
     from .workflow_created_webhook_event import WorkflowCreatedWebhookEventParams
     from .workflow_deleted_webhook_event import WorkflowDeletedWebhookEventParams
@@ -616,6 +638,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreatedBy_ApiKeyParams": ".created_by",
     "CreatedBy_UserParams": ".created_by",
     "DataRetentionParams": ".data_retention",
+    "DataRetentionStateParams": ".data_retention_state",
     "DetectFormRequestFileParams": ".detect_form_request_file",
     "EditBoundingBoxParams": ".edit_bounding_box",
     "EditConditionalClauseParams": ".edit_conditional_clause",
@@ -719,6 +742,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ExtractorVersionParams": ".extractor_version",
     "ExtractorVersionPublishedWebhookEventParams": ".extractor_version_published_webhook_event",
     "ExtractorVersionSummaryParams": ".extractor_version_summary",
+    "FigureDetailsModelSceneParams": ".figure_details_model_scene",
     "FigureDetailsParams": ".figure_details",
     "FileContentsPagesItemParams": ".file_contents_pages_item",
     "FileContentsParams": ".file_contents",
@@ -803,6 +827,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "MergeExtractStepRunStepParams": ".merge_extract_step_run_step",
     "MultiFileRunPackageFilesItemParams": ".multi_file_run_package_files_item",
     "MultiFileRunPackageParams": ".multi_file_run_package",
+    "MultifileFileFromIdParams": ".multifile_file_from_id",
+    "MultifileFileFromUrlParams": ".multifile_file_from_url",
+    "MultifileRunFileSummaryParams": ".multifile_run_file_summary",
     "PageRangesItemParams": ".page_ranges_item",
     "PageRangesParams": ".page_ranges",
     "ParentSplitParams": ".parent_split",
@@ -845,6 +872,15 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ParseStepRunParams": ".parse_step_run",
     "ParseStepRunStepParams": ".parse_step_run_step",
     "PolygonParams": ".polygon",
+    "PresentationBlockSourceDetailsParams": ".presentation_block_source_details",
+    "PresentationBlockSourceParams": ".presentation_block_source",
+    "PresentationCommentParams": ".presentation_comment",
+    "PresentationCommentReplyParams": ".presentation_comment_reply",
+    "PresentationParseMetadataParams": ".presentation_parse_metadata",
+    "PresentationSlideParams": ".presentation_slide",
+    "PresentationSourceRefParams": ".presentation_source_ref",
+    "PresentationTextSpanParams": ".presentation_text_span",
+    "PresentationWarningParams": ".presentation_warning",
     "ProvidedClassifyOutputParams": ".provided_classify_output",
     "ProvidedExtractOutputParams": ".provided_extract_output",
     "ProvidedProcessorOutputParams": ".provided_processor_output",
@@ -1015,6 +1051,14 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WebhookPayloadOptionsParams": ".webhook_payload_options",
     "WebhookResponseStepDefinitionParams": ".webhook_response_step_definition",
     "WebhookSubscriptionParams": ".webhook_subscription",
+    "WordBlockSourceDetailsParams": ".word_block_source_details",
+    "WordBlockSourceParams": ".word_block_source",
+    "WordCommentParams": ".word_comment",
+    "WordParseMetadataParams": ".word_parse_metadata",
+    "WordReviewTargetParams": ".word_review_target",
+    "WordRevisionParams": ".word_revision",
+    "WordSourceRefParams": ".word_source_ref",
+    "WordTextSpanParams": ".word_text_span",
     "WorkflowCreatedWebhookEventParams": ".workflow_created_webhook_event",
     "WorkflowDeletedWebhookEventParams": ".workflow_deleted_webhook_event",
     "WorkflowDeployedWebhookEventParams": ".workflow_deployed_webhook_event",
@@ -1147,6 +1191,7 @@ __all__ = [
     "CreatedBy_ApiKeyParams",
     "CreatedBy_UserParams",
     "DataRetentionParams",
+    "DataRetentionStateParams",
     "DetectFormRequestFileParams",
     "EditBoundingBoxParams",
     "EditConditionalClauseParams",
@@ -1250,6 +1295,7 @@ __all__ = [
     "ExtractorVersionParams",
     "ExtractorVersionPublishedWebhookEventParams",
     "ExtractorVersionSummaryParams",
+    "FigureDetailsModelSceneParams",
     "FigureDetailsParams",
     "FileContentsPagesItemParams",
     "FileContentsParams",
@@ -1334,6 +1380,9 @@ __all__ = [
     "MergeExtractStepRunStepParams",
     "MultiFileRunPackageFilesItemParams",
     "MultiFileRunPackageParams",
+    "MultifileFileFromIdParams",
+    "MultifileFileFromUrlParams",
+    "MultifileRunFileSummaryParams",
     "PageRangesItemParams",
     "PageRangesParams",
     "ParentSplitParams",
@@ -1376,6 +1425,15 @@ __all__ = [
     "ParseStepRunParams",
     "ParseStepRunStepParams",
     "PolygonParams",
+    "PresentationBlockSourceDetailsParams",
+    "PresentationBlockSourceParams",
+    "PresentationCommentParams",
+    "PresentationCommentReplyParams",
+    "PresentationParseMetadataParams",
+    "PresentationSlideParams",
+    "PresentationSourceRefParams",
+    "PresentationTextSpanParams",
+    "PresentationWarningParams",
     "ProvidedClassifyOutputParams",
     "ProvidedExtractOutputParams",
     "ProvidedProcessorOutputParams",
@@ -1546,6 +1604,14 @@ __all__ = [
     "WebhookPayloadOptionsParams",
     "WebhookResponseStepDefinitionParams",
     "WebhookSubscriptionParams",
+    "WordBlockSourceDetailsParams",
+    "WordBlockSourceParams",
+    "WordCommentParams",
+    "WordParseMetadataParams",
+    "WordReviewTargetParams",
+    "WordRevisionParams",
+    "WordSourceRefParams",
+    "WordTextSpanParams",
     "WorkflowCreatedWebhookEventParams",
     "WorkflowDeletedWebhookEventParams",
     "WorkflowDeployedWebhookEventParams",

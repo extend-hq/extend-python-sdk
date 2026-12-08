@@ -12,6 +12,7 @@ from .parse_config_advanced_options_enrichment_format import ParseConfigAdvanced
 from .parse_config_advanced_options_excel_parsing_mode import ParseConfigAdvancedOptionsExcelParsingMode
 from .parse_config_advanced_options_formatting_detection_item import ParseConfigAdvancedOptionsFormattingDetectionItem
 from .parse_config_advanced_options_image_conversion_quality import ParseConfigAdvancedOptionsImageConversionQuality
+from .parse_config_advanced_options_require_only_native_item import ParseConfigAdvancedOptionsRequireOnlyNativeItem
 from .parse_config_advanced_options_return_ocr import ParseConfigAdvancedOptionsReturnOcr
 from .parse_config_advanced_options_text_extraction_method import ParseConfigAdvancedOptionsTextExtractionMethod
 
@@ -115,7 +116,24 @@ class ParseConfigAdvancedOptions(UncheckedBaseModel):
         typing.Optional[bool], FieldMetadata(alias="alwaysConvertToPdf")
     ] = pydantic.Field(alias="alwaysConvertToPdf", default=None)
     """
-    Whether to convert supported file types (images, Word documents, PowerPoint, Excel, HTML) to PDF before parsing. This can improve parsing quality for some file types and ensures spatial output with bounding boxes. Cannot be combined with `htmlSourceAnchors`.
+    Whether to convert supported file types (images, Word documents, PowerPoint, Excel, HTML) to PDF before parsing. This can improve parsing quality for some file types and ensures spatial output with bounding boxes. Cannot be combined with `htmlSourceAnchors`. Takes precedence over `requireOnlyNative`.
+    """
+
+    require_only_native: typing_extensions.Annotated[
+        typing.Optional[typing.List[ParseConfigAdvancedOptionsRequireOnlyNativeItem]],
+        FieldMetadata(alias="requireOnlyNative"),
+    ] = pydantic.Field(alias="requireOnlyNative", default=None)
+    """
+    Office formats to parse natively from the source file instead of converting to PDF first. Word and PowerPoint files are converted to PDF by default.
+    
+    * `word`: `.docx`, `.docm`, `.dotx`, `.dotm`, `.doc`, and `.dot` files.
+    * `powerpoint`: `.pptx` and `.ppt` files.
+    
+    Natively parsed blocks carry a `wordSource` or `presentationSource` object that points back into the source file, in place of `polygon` and `boundingBox`, and `output.metadata` includes a `word` or `presentation` object. Word comments are always returned; Word tracked changes are returned when `formattingDetection` includes `change_tracking`. With `returnOcr.words` or `returnOcr.lines`, word and line ranges are returned on each block's source object rather than under `output.ocr`.
+    
+    Ignored when `alwaysConvertToPdf` is `true`. Runs that set `pageRanges` on a natively parsed file fail with `INVALID_CONFIG_OPTIONS`. Other file types are unaffected.
+    
+    See [Native Word and PowerPoint parsing](https://docs.extend.ai/2026-02-09/parsing/response-format#native-word-and-powerpoint-parsing) for the response shape.
     """
 
     html_source_anchors: typing_extensions.Annotated[

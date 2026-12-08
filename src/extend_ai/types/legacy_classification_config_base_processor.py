@@ -9,9 +9,11 @@ T_Result = typing.TypeVar("T_Result")
 
 class LegacyClassificationConfigBaseProcessor(enum.StrEnum):
     """
-    The base processor to use. For classifiers, this must be either `"classification_performance"` or `"classification_light"`. See [Classification Changelog](https://docs.extend.ai/2026-02-09/model-versioning/classification/classification-performance) for more details.
+    The base processor to use. `"classification_standard"` and `"classification_instant"` are the recommended options; `"classification_performance"` and `"classification_light"` are legacy processors retained for backward compatibility. See [Classification Changelog](https://docs.extend.ai/2026-02-09/model-versioning/classification/classification-standard) for more details.
     """
 
+    CLASSIFICATION_INSTANT = "classification_instant"
+    CLASSIFICATION_STANDARD = "classification_standard"
     CLASSIFICATION_PERFORMANCE = "classification_performance"
     CLASSIFICATION_LIGHT = "classification_light"
     _UNKNOWN = "__LEGACYCLASSIFICATIONCONFIGBASEPROCESSOR_UNKNOWN__"
@@ -27,10 +29,16 @@ class LegacyClassificationConfigBaseProcessor(enum.StrEnum):
 
     def visit(
         self,
+        classification_instant: typing.Callable[[], T_Result],
+        classification_standard: typing.Callable[[], T_Result],
         classification_performance: typing.Callable[[], T_Result],
         classification_light: typing.Callable[[], T_Result],
         _unknown_member: typing.Callable[[str], T_Result],
     ) -> T_Result:
+        if self is LegacyClassificationConfigBaseProcessor.CLASSIFICATION_INSTANT:
+            return classification_instant()
+        if self is LegacyClassificationConfigBaseProcessor.CLASSIFICATION_STANDARD:
+            return classification_standard()
         if self is LegacyClassificationConfigBaseProcessor.CLASSIFICATION_PERFORMANCE:
             return classification_performance()
         if self is LegacyClassificationConfigBaseProcessor.CLASSIFICATION_LIGHT:

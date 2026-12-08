@@ -8,6 +8,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.serialization import FieldMetadata
 from ..core.unchecked_base_model import UncheckedBaseModel
 from .created_at import CreatedAt
+from .data_retention_state import DataRetentionState
 from .file_metadata import FileMetadata
 from .file_type import FileType
 from .updated_at import UpdatedAt
@@ -50,6 +51,9 @@ class FileSummary(UncheckedBaseModel):
     """
 
     metadata: FileMetadata
+    data_retention: typing_extensions.Annotated[
+        typing.Optional[DataRetentionState], FieldMetadata(alias="dataRetention")
+    ] = pydantic.Field(alias="dataRetention", default=None)
     created_at: typing_extensions.Annotated[CreatedAt, FieldMetadata(alias="createdAt")] = pydantic.Field(
         alias="createdAt"
     )

@@ -14,6 +14,7 @@ from .extract_output_edits import ExtractOutputEditsParams
 from .extractor_summary import ExtractorSummaryParams
 from .extractor_version_summary import ExtractorVersionSummaryParams
 from .file_summary import FileSummaryParams
+from .multifile_run_file_summary import MultifileRunFileSummaryParams
 from .run_usage import RunUsageParams
 
 
@@ -144,9 +145,9 @@ class ExtractRunParams(typing_extensions.TypedDict):
     The file that was processed. `null` for multifile runs (use `files` instead), and `null` when the file could not be accessed or processed (for example, a run that failed during file ingestion).
     """
 
-    files: typing.Optional[typing.Sequence[FileSummaryParams]]
+    files: typing.Optional[typing.Sequence[MultifileRunFileSummaryParams]]
     """
-    The files that were processed, in the order they were submitted. Only populated for multifile runs (created with `package`).
+    The files that were processed, in the order they were submitted. Only populated for multifile runs (created with `package`). Each entry carries the `pageRanges` that were applied to that file.
     
     For single-file runs, this is `null` — use `file` instead.
     """

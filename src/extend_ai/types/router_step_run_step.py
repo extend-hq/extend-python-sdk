@@ -8,7 +8,7 @@ from .workflow_step_base import WorkflowStepBase
 
 
 class RouterStepRunStep(WorkflowStepBase):
-    type: typing.Optional[typing.Literal["ROUTER"]] = pydantic.Field(default=None)
+    type: typing.Literal["ROUTER"] = pydantic.Field(default="ROUTER")
     """
     The type of workflow step. Will always be `"ROUTER"` for this step run type.
     """

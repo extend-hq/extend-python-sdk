@@ -19,10 +19,10 @@ class ClassifyOutputParams(typing_extensions.TypedDict):
 
     confidence: float
     """
-    A value between 0 and 1 indicating the model's confidence in the classification, where 1 represents maximum confidence
+    A value between 0 and 1 indicating the model's confidence in the classification, where 1 represents maximum confidence. Included by default on `classification_instant` and `classification_standard` (>= 1.2.0).
     """
 
     insights: typing.Sequence[InsightParams]
     """
-    Additional insights about the classification decision
+    Additional insights about the classification decision, when available
     """

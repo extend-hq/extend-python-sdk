@@ -21,12 +21,12 @@ class ClassifyOutput(UncheckedBaseModel):
 
     confidence: float = pydantic.Field()
     """
-    A value between 0 and 1 indicating the model's confidence in the classification, where 1 represents maximum confidence
+    A value between 0 and 1 indicating the model's confidence in the classification, where 1 represents maximum confidence. Included by default on `classification_instant` and `classification_standard` (>= 1.2.0).
     """
 
     insights: typing.List[Insight] = pydantic.Field()
     """
-    Additional insights about the classification decision
+    Additional insights about the classification decision, when available
     """
 
     if IS_PYDANTIC_V2:

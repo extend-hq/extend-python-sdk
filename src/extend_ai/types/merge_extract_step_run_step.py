@@ -8,7 +8,7 @@ from .workflow_step_base import WorkflowStepBase
 
 
 class MergeExtractStepRunStep(WorkflowStepBase):
-    type: typing.Optional[typing.Literal["MERGE_EXTRACT"]] = pydantic.Field(default=None)
+    type: typing.Literal["MERGE_EXTRACT"] = pydantic.Field(default="MERGE_EXTRACT")
     """
     The type of workflow step. Will always be `"MERGE_EXTRACT"` for this step run type.
     """

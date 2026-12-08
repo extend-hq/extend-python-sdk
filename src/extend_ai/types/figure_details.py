@@ -8,6 +8,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.serialization import FieldMetadata
 from ..core.unchecked_base_model import UncheckedBaseModel
 from .figure_details_figure_type import FigureDetailsFigureType
+from .figure_details_model_scene import FigureDetailsModelScene
 
 
 class FigureDetails(UncheckedBaseModel):
@@ -24,7 +25,14 @@ class FigureDetails(UncheckedBaseModel):
         alias="imageUrl", default=None
     )
     """
-    URL to the clipped/segmented figure image. Only set if the option `figureImageClippingEnabled` in the input is `true`, which it is by default.
+    URL to the clipped/segmented figure image. Only set if the option `figureImageClippingEnabled` in the input is `true`, which it is by default. For native Word and PowerPoint parsing, the image embedded in the source file.
+    """
+
+    preview_image_url: typing_extensions.Annotated[typing.Optional[str], FieldMetadata(alias="previewImageUrl")] = (
+        pydantic.Field(alias="previewImageUrl", default=None)
+    )
+    """
+    URL to a rendered preview of the figure, for embedded images that browsers can't display directly, such as EMF or WMF metafiles. Native Word and PowerPoint parsing only.
     """
 
     figure_type: typing_extensions.Annotated[
@@ -38,6 +46,21 @@ class FigureDetails(UncheckedBaseModel):
     * `diagram`: A schematic or diagram
     * `logo`: A company or brand logo
     * `other`: Any other type of figure
+    * `model_3d`: A 3D model embedded in a Word document. Native Word parsing only; set regardless of figure classification.
+    """
+
+    model_url: typing_extensions.Annotated[typing.Optional[str], FieldMetadata(alias="modelUrl")] = pydantic.Field(
+        alias="modelUrl", default=None
+    )
+    """
+    URL to the 3D model embedded in the source document, as a binary glTF (`.glb`) file. Native Word parsing only; set when `figureType` is `model_3d`, in which case `imageUrl` and `previewImageUrl` are not set.
+    """
+
+    model_scene: typing_extensions.Annotated[
+        typing.Optional[FigureDetailsModelScene], FieldMetadata(alias="modelScene")
+    ] = pydantic.Field(alias="modelScene", default=None)
+    """
+    How the 3D model is placed in the source document. Native Word parsing only; set when `figureType` is `model_3d`.
     """
 
     if IS_PYDANTIC_V2:

@@ -6,6 +6,7 @@ import typing_extensions
 from ..core.serialization import FieldMetadata
 from ..types.parse_run_status_enum import ParseRunStatusEnum
 from ..types.run_metadata import RunMetadata
+from .data_retention_state import DataRetentionStateParams
 from .file_summary import FileSummaryParams
 from .parse_config import ParseConfigParams
 from .parse_run_metrics import ParseRunMetricsParams
@@ -53,6 +54,7 @@ class ParseRunParams(typing_extensions.TypedDict):
     * `"PROCESSING"` - The file is still being processed
     * `"PROCESSED"` - The file was successfully processed
     * `"FAILED"` - The processing failed (see `failureReason` for details)
+    * `"CANCELLED"` - The run was cancelled with `POST /parse_runs/{id}/cancel`
     """
 
     failure_reason: typing_extensions.Annotated[typing.Optional[str], FieldMetadata(alias="failureReason")]
@@ -125,4 +127,13 @@ class ParseRunParams(typing_extensions.TypedDict):
     Usage credits consumed by this parse run.
     
     **Availability:** Present when `status` is `"PROCESSED"`, the run was created after October 7, 2025, and the customer is on the current billing system.
+    """
+
+    data_retention: typing_extensions.NotRequired[
+        typing_extensions.Annotated[DataRetentionStateParams, FieldMetadata(alias="dataRetention")]
+    ]
+    cache_hit: typing_extensions.Annotated[bool, FieldMetadata(alias="cacheHit")]
+    """
+    Whether this run reused cached parsed output. Read after the run completes.
+    Cache hits consume zero parsing credits. This is false when output was not reused.
     """

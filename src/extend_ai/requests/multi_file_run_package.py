@@ -15,5 +15,5 @@ class MultiFileRunPackageParams(typing_extensions.TypedDict):
 
     files: typing.Sequence[MultiFileRunPackageFilesItemParams]
     """
-    The files to extract from. Each entry can be a URL or an existing Extend file ID.
+    The files to extract from. Each entry can be a URL or an existing Extend file ID, and may carry its own `pageRanges`.
     """
