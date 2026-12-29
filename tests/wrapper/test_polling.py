@@ -5,16 +5,16 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
+from extend_ai import PollingTimeoutError as PublicPollingTimeoutError
 from extend_ai.wrapper.polling import (
+    HybridDelayOptions,
+    PollingOptions,
+    PollingTimeoutError,
     calculate_backoff_delay,
     calculate_hybrid_delay,
     poll_until_done,
     poll_until_done_async,
-    HybridDelayOptions,
-    PollingOptions,
-    PollingTimeoutError,
 )
-
 
 # ============================================================================
 # calculate_backoff_delay tests
@@ -389,7 +389,7 @@ class TestPollUntilDone:
             jitter_fraction=0,
         )
 
-        with pytest.raises(PollingTimeoutError):
+        with pytest.raises(PublicPollingTimeoutError):
             poll_until_done(retrieve, is_terminal, options)
 
     def test_timeout_error_includes_elapsed_time(self):
@@ -505,7 +505,7 @@ class TestPollUntilDoneAsync:
             jitter_fraction=0,
         )
 
-        with pytest.raises(PollingTimeoutError):
+        with pytest.raises(PublicPollingTimeoutError):
             await poll_until_done_async(retrieve, is_terminal, options)
 
     @pytest.mark.asyncio
