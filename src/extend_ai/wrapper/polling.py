@@ -37,6 +37,8 @@ import time
 from dataclasses import dataclass
 from typing import Awaitable, Callable, Optional, TypeVar
 
+from .errors import PollingTimeoutError
+
 T = TypeVar("T")
 
 
@@ -68,15 +70,6 @@ class PollingOptions:
     max_delay_ms: int = 30_000  # 30 seconds
     backoff_multiplier: float = 1.15
     jitter_fraction: float = 0.25
-
-
-class PollingTimeoutError(Exception):
-    """Error thrown when polling exceeds the maximum wait time."""
-
-    def __init__(self, message: str, elapsed_ms: int, max_wait_ms: int):
-        super().__init__(message)
-        self.elapsed_ms = elapsed_ms
-        self.max_wait_ms = max_wait_ms
 
 
 def calculate_backoff_delay(
